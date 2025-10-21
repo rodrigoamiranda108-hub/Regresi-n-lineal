@@ -1,0 +1,170 @@
+---
+title: "Ejercicios regresión lineal"
+output: word_document
+date: "`r Sys.Date()`"
+---
+
+EJERCICIO 1
+
+HT1: La historia vincular temprana (HVT) y el afrontamiento centrado en el problema (ACP) predicen un menor estrés académico en las y los estudiantes de teatro de Lima.
+
+Variable predictora X1: HVT y variable predictora X2: ACP.
+Variable criterio Y: Estrés académico
+
+H0: *B*HVT = 0, *B*ACP = 0
+H1: 
+
+Ecuación del modelo de regresión lineal múltiple:
+
+Estrés académico = 
+
+```{r}
+library(haven)
+RLM <- read_sav("Base de datos regresión lineal múltiple.sav")
+```
+
+Linealidad: gráficos de dispersión.
+```{r}
+library(ggplot2)
+ggplot(RLM) +
+  aes(x = nombre X1, y = nombre Y) +
+  geom_point(colour = "#9932cc") +
+  theme_minimal()
+ggplot(RLM) +
+  aes(x = nombre X2, y = nombre Y) +
+  geom_point(colour = "#ff7f50") +
+  theme_minimal()
+```
+
+Se observa... 
+
+Análisis de correlación entre variables predictoras y criterio.
+	H0: *r*x1 = 0, *r*x2 = 0.
+	H1: 
+
+Normalidad de las variables:
+```{r}
+shapiro.test()
+
+```
+
+Se encontró que la distribución de ACP fue normal, *W* = .97, *p* = .072, mientras que... 
+
+```{r}
+options(scipen=9999)
+cor.test(nombre de X1, nombre de Y,  method = "nombre", exact = FALSE)
+cor.test(nombre de X1, nombre de Y,  method = "nombre", exact = FALSE)
+```
+
+Los resultados muestran... 
+
+Supuesto: normalidad de residuos estandarizados.
+```{r}
+ModEst1 <- lm(scale(EstrésA) ~ scale(HistVinc) + scale(AProblema), data=RLM)
+shapiro.test(ModEst1$residuals)
+```
+
+El resultado de la prueba de Shapiro-Wilk fue de... *W* = , *p* = , por lo que...
+
+Gráfico de residuos estandarizados.
+```{r}
+ResEst <- resid(ModEst1)
+qqnorm(ResEst)
+qqline(ResEst)
+```
+
+Modelo de estimación de estrés académico. 
+```{r}
+options(scipen=9999)
+Modelo2 <- lm(Y ~ X1 + X2, data = RLM)
+summary(Modelo2)
+```
+
+Independencia de variables predictoras, HVT y ACP.
+```{r}
+library(olsrr)
+ols_vif_tol(Modelo1)
+```
+
+Según los índices de tolerancia y FIV...
+
+Ajuste del modelo (ANOVA y coeficiente de determinación).
+
+El resultado de ANOVA fue de....
+El coeficiente de determinación ajustado *R*2 fue de... 
+
+Interpretación del modelo y conclusión.
+
+El análisis de regresión lineal múltiple encontró que el *B*0 = 56.81203, *B*HVT = , *p* .
+
+Estrés académico = 56.81203 - 1.06877(HVT) - 0.27615(ACP) ± 4.687
+
+Jerarquización de variables predictoras.
+```{r}
+abs(ModEst1[["coefficients"]])
+```
+
+De acuerdo a los coeficientes betas estandarizados del modelo de predicción de estrés académico en estudiantes de teatro, ... es más importante que... .
+
+βHVT = .739 > βACP = .215
+
+
+EJERCICIO 2
+
+HT2: La historia vincular temprana (HVT) contribuye a estimar el estrés académico estudiantil.
+
+Variable predictora X:
+Variable criterio Y:
+    H0: 	
+    H1: 	
+
+Ecuación del modelo de regresión lineal simple:
+
+
+Linealidad: gráficos de dispersión.
+```{r}
+library(ggplot2)
+ggplot(RLM) +
+  aes(x = nombre X2, y = nombre Y) +
+  geom_point(colour = "#32cd32") +
+  theme_minimal()
+```
+
+Se observa un patrón... 
+
+Análisis de correlación entre variable predictora y criterio.
+	H0: *r* = 0, *r* = 0.
+	H1: 
+
+Normalidad de las variables:
+```{r}
+shapiro.test(RLM$HistVinc)
+shapiro.test()
+```
+
+Se encontró que la distribución de historia vincular fue n, *W* = .97, *p* = .098, mientras que la...
+
+```{r}
+options(scipen=9999)
+cor.test(nombre X, nombre Y,  method = "nombre", exact = FALSE)
+```
+
+El resultado de correlación muestra ...
+
+Modelo de estimación de estrés académico. 
+```{r}
+Modelo2 <- lm(EstrésA ~ HistVinc, data = RLM)
+summary(Modelo2)
+```
+
+Ajuste del modelo.
+
+El resultado de ANOVA fue de *F*(, ) = , *p*  , por lo que...
+
+El coeficiente de determinación *R*2 fue de , por lo que el  de la variación del estrés académico es explicado por la HVT. Según los criterios de Cohen, el *R*2 es...
+
+Interpretación del modelo.
+
+Los resultados de regresión lineal simple muestran que...
+
+Estrés académico = 
